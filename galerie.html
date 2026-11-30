@@ -44,13 +44,14 @@
     .description{font-size:clamp(17px,2vw,20px);line-height:1.85;color:var(--muted);max-width:800px;margin:24px auto 0}
     .gallery{background:var(--panel)}
     .artwork-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;max-width:1040px;margin:50px auto 0;align-items:start}
-    .artwork-grid figure{margin:0;min-width:0;display:grid;grid-template-rows:auto 112px}
+    .artwork-grid figure{margin:0;min-width:0;display:grid;grid-template-rows:auto auto}
     .artwork-image{position:relative;display:block;width:100%;height:0;padding-bottom:75%;overflow:hidden;background:#f4f3f1;border:0;text-decoration:none}
     .artwork-image img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
     .artwork-image--portrait img{object-fit:cover}
     figcaption{padding:20px 12px 0;text-align:center}
     figcaption h3{color:var(--gold);margin:0;min-height:2.7em;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1.35;letter-spacing:.04em}
     figcaption p{font:14px/1.7 Arial,sans-serif;letter-spacing:.1em;color:var(--muted);margin:10px 0 0}
+    figcaption .dimensions{font-size:14px;line-height:1.7;letter-spacing:.02em;margin-top:12px}
     .two-col{max-width:1040px;margin:34px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
     .two-col p{color:var(--muted);font-size:18px;line-height:1.9;margin:0}
     .quote{border-left:1px solid var(--gold);padding:12px 0 12px 28px;color:var(--cream);font-size:clamp(22px,3vw,33px);line-height:1.4}
@@ -64,7 +65,7 @@
     .legal a{color:var(--gold);text-underline-offset:4px}
     footer{text-align:center;border-top:1px solid var(--border);padding:27px 24px;color:var(--muted);font:12px/2 Arial,sans-serif;letter-spacing:.1em}
     footer a{color:var(--gold);margin:0 10px;text-decoration:underline;text-underline-offset:4px}
-    @media(max-width:700px){.topbar{padding:20px 18px;flex-direction:column;gap:20px}nav{justify-content:center;gap:14px}.hero{min-height:70vh;padding:65px 18px}h1{letter-spacing:.035em}.subtitle{letter-spacing:.28em}.eyebrow{letter-spacing:.23em}.artwork-grid{grid-template-columns:1fr;gap:36px}.two-col{grid-template-columns:1fr;gap:25px}.quote{margin:0}.artwork-grid figure{grid-template-rows:auto 112px}}
+    @media(max-width:700px){.topbar{padding:20px 18px;flex-direction:column;gap:20px}nav{justify-content:center;gap:14px}.hero{min-height:70vh;padding:65px 18px}h1{letter-spacing:.035em}.subtitle{letter-spacing:.28em}.eyebrow{letter-spacing:.23em}.artwork-grid{grid-template-columns:1fr;gap:36px}.two-col{grid-template-columns:1fr;gap:25px}.quote{margin:0}.artwork-grid figure{grid-template-rows:auto auto}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
   </style>
 </head>
@@ -93,31 +94,31 @@
           <a class="artwork-image artwork-image--portrait" href="images/in-god-we-trust-gallery.jpeg" target="_blank" rel="noopener" aria-label="IN GOD WE TRUST – Bild in voller Größe öffnen">
             <img src="images/in-god-we-trust-gallery.jpeg" width="1086" height="1448" alt="IN GOD WE TRUST von Michael Maria: Schwarzes Glitzerpapier im goldenen Rahmen mit goldener Stiefelsignatur." loading="lazy" decoding="async">
           </a>
-          <figcaption><h3>IN GOD WE TRUST</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+          <figcaption><h3>IN GOD WE TRUST</h3><p>MICHAEL MARIA · DIVINE ART</p><p class="dimensions">Maße inkl. Rahmen (B × H):<br>18,5 × 13,5 cm<br>ca. 7,3 × 5,3 Inch</p></figcaption>
         </figure>
         <figure>
           <a class="artwork-image" href="images/jesus-christ-gallery.jpeg" target="_blank" rel="noopener" aria-label="JESUS CHRIST – Bild in voller Größe öffnen">
             <img src="images/jesus-christ-gallery.jpeg" width="1448" height="1086" alt="JESUS CHRIST von Michael Maria: Violette und blaue Stempelschrift auf hellem Glitzerpapier im kupferfarbenen Rahmen." loading="lazy" decoding="async">
           </a>
-          <figcaption><h3>JESUS CHRIST</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+          <figcaption><h3>JESUS CHRIST</h3><p>MICHAEL MARIA · DIVINE ART</p><p class="dimensions">Maße inkl. Rahmen (B × H):<br>18,5 × 13,5 cm<br>ca. 7,3 × 5,3 Inch</p></figcaption>
         </figure>
         <figure>
           <a class="artwork-image" href="images/under-divine-protection-gallery.jpeg" target="_blank" rel="noopener" aria-label="UNDER DIVINE PROTECTION – Bild in voller Größe öffnen">
             <img src="images/under-divine-protection-gallery.jpeg" width="1448" height="1086" alt="UNDER DIVINE PROTECTION von Michael Maria: Schwarze Stempelschrift auf neongelbem Papier im dunklen Metallrahmen." loading="lazy" decoding="async">
           </a>
-          <figcaption><h3>UNDER DIVINE PROTECTION</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+          <figcaption><h3>UNDER DIVINE PROTECTION</h3><p>MICHAEL MARIA · DIVINE ART</p><p class="dimensions">Maße inkl. Rahmen (B × H):<br>18,5 × 13,5 cm<br>ca. 7,3 × 5,3 Inch</p></figcaption>
         </figure>
         <figure>
           <a class="artwork-image" href="images/in-divine-timing-gallery.jpeg" target="_blank" rel="noopener" aria-label="IN DIVINE TIMING – Bild in voller Größe öffnen">
             <img src="images/in-divine-timing-gallery.jpeg" width="1448" height="1086" alt="IN DIVINE TIMING von Michael Maria: Metallische Stempelschrift auf neonpinkfarbenem Papier im verzierten goldfarbenen Rahmen." loading="lazy" decoding="async">
           </a>
-          <figcaption><h3>IN DIVINE TIMING</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+          <figcaption><h3>IN DIVINE TIMING</h3><p>MICHAEL MARIA · DIVINE ART</p><p class="dimensions">Maße inkl. Rahmen (B × H):<br>18,5 × 13,5 cm<br>ca. 7,3 × 5,3 Inch</p></figcaption>
         </figure>
         <figure>
           <a class="artwork-image" href="images/angels-surrounding-me-gallery.jpeg" target="_blank" rel="noopener" aria-label="ANGELS ARE SURROUNDING ME – Bild in voller Größe öffnen">
             <img src="images/angels-surrounding-me-gallery.jpeg" width="1448" height="1086" alt="ANGELS ARE SURROUNDING ME von Michael Maria: Mehrfarbige Stempelschrift auf hellem Glitzerpapier im schlanken goldenen Rahmen." loading="lazy" decoding="async">
           </a>
-          <figcaption><h3>ANGELS ARE SURROUNDING ME</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+          <figcaption><h3>ANGELS ARE SURROUNDING ME</h3><p>MICHAEL MARIA · DIVINE ART</p><p class="dimensions">Maße inkl. Rahmen (B × H):<br>18,5 × 13,5 cm<br>ca. 7,3 × 5,3 Inch</p></figcaption>
         </figure>
         </div>
         <a class="button" href="index.html">Zur Startseite</a>
