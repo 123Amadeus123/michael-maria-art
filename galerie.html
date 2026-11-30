@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="MICHAEL MARIA – DIVINE ART. Zeitgenössische Schriftkunst: gestempelte Botschaften über Glaube, Hoffnung und Identität. Werke und Ausstellungen.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.michael-maria-art.com/galerie.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="MICHAEL MARIA — DIVINE ART">
+  <meta property="og:description" content="Gestempelte Botschaften. Zeitgenössische Kunst über Glaube, Hoffnung und Identität.">
+  <meta property="og:url" content="https://www.michael-maria-art.com/galerie.html">
+  <title>Galerie | MICHAEL MARIA – DIVINE ART</title>
+  <style>
+    :root{--bg:#11100f;--panel:#1b1917;--panel2:#24211d;--cream:#f3eee5;--muted:#c9c0b2;--gold:#c8a974;--border:#514738;--max:1200px;color-scheme:dark}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif}
+    a{color:inherit}
+    a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+    .skip{position:absolute;top:-100px;left:12px;background:var(--gold);color:#111;padding:12px;z-index:10}
+    .skip:focus{top:12px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:24px max(5%,calc((100% - var(--max))/2));border-bottom:1px solid var(--border)}
+    .monogram{text-decoration:none;color:var(--gold);font:19px Arial,sans-serif;letter-spacing:.26em;white-space:nowrap}
+    nav{display:flex;gap:clamp(12px,2.8vw,32px);flex-wrap:wrap}
+    nav a{font:14px Arial,sans-serif;letter-spacing:.15em;text-decoration:none;color:var(--muted);text-transform:uppercase}
+    nav a:hover,nav a:focus-visible{color:var(--gold)}
+    main section{scroll-margin-top:30px}
+    .eyebrow{color:var(--gold);font:12px/1.6 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase}
+    .hero{min-height:76vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 24px;background:radial-gradient(ellipse at 50% 42%,#302920 0%,#171513 48%,#11100f 86%)}
+    h1{font-size:clamp(48px,9vw,112px);font-weight:400;letter-spacing:.085em;line-height:1.05;margin:20px 0}
+    .subtitle{font-size:clamp(16px,2.3vw,23px);letter-spacing:.42em;color:var(--gold);margin:0}
+    .line{width:72px;height:1px;background:var(--gold);margin:30px auto}
+    .lead{max-width:720px;color:var(--cream);font-size:clamp(17px,2.1vw,21px);line-height:1.8;margin:0}
+    .button{display:inline-block;padding:17px 34px;border:1px solid var(--gold);color:var(--gold);margin-top:38px;text-decoration:none;font:14px Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase;transition:background .2s,color .2s}
+    .button:hover{background:var(--gold);color:#111}
+    .section{padding:clamp(70px,9vw,120px) 24px}
+    .section-inner{max-width:var(--max);margin:0 auto}
+    .center{text-align:center}
+    h2{font-size:clamp(34px,5.5vw,58px);font-weight:400;line-height:1.2;letter-spacing:.05em;margin:15px 0 0}
+    h3{font-size:clamp(21px,3vw,29px);font-weight:400;line-height:1.35;letter-spacing:.05em}
+    .description{font-size:clamp(17px,2vw,20px);line-height:1.85;color:var(--muted);max-width:800px;margin:24px auto 0}
+    .gallery{background:var(--panel)}
+    .artwork-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 32px;max-width:1040px;margin:50px auto 0;align-items:start}
+    .artwork-grid figure{margin:0;min-width:0;display:grid;grid-template-rows:auto 112px}
+    .artwork-image{position:relative;display:block;width:100%;height:0;padding-bottom:75%;overflow:hidden;background:#f4f3f1;border:0;text-decoration:none}
+    .artwork-image img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+    .artwork-image--portrait img{object-fit:cover}
+    figcaption{padding:20px 12px 0;text-align:center}
+    figcaption h3{color:var(--gold);margin:0;min-height:2.7em;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1.35;letter-spacing:.04em}
+    figcaption p{font:14px/1.7 Arial,sans-serif;letter-spacing:.1em;color:var(--muted);margin:10px 0 0}
+    .two-col{max-width:1040px;margin:34px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
+    .two-col p{color:var(--muted);font-size:18px;line-height:1.9;margin:0}
+    .quote{border-left:1px solid var(--gold);padding:12px 0 12px 28px;color:var(--cream);font-size:clamp(22px,3vw,33px);line-height:1.4}
+    .exhibition{background:var(--panel2);text-align:center}
+    .exhibition .facts{font:13px/2 Arial,sans-serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:28px}
+    .contact{text-align:center}
+    .email{color:var(--gold);font-size:clamp(17px,3vw,28px);overflow-wrap:anywhere;text-decoration:none;border-bottom:1px solid var(--gold)}
+    .legal{background:#151310;border-top:1px solid var(--border);text-align:center}
+    .legal address{font-style:normal;color:var(--muted);line-height:1.8}
+    .legal p{color:var(--muted);line-height:1.8}
+    .legal a{color:var(--gold);text-underline-offset:4px}
+    footer{text-align:center;border-top:1px solid var(--border);padding:27px 24px;color:var(--muted);font:12px/2 Arial,sans-serif;letter-spacing:.1em}
+    footer a{color:var(--gold);margin:0 10px;text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:700px){.topbar{padding:20px 18px;flex-direction:column;gap:20px}nav{justify-content:center;gap:14px}.hero{min-height:70vh;padding:65px 18px}h1{letter-spacing:.035em}.subtitle{letter-spacing:.28em}.eyebrow{letter-spacing:.23em}.artwork-grid{grid-template-columns:1fr;gap:36px}.two-col{grid-template-columns:1fr;gap:25px}.quote{margin:0}.artwork-grid figure{grid-template-rows:auto 112px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+  <header class="topbar">
+    <a class="monogram" href="index.html" aria-label="Michael Maria, Startseite">MM</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="index.html#art">Werke</a>
+      <a href="galerie.html" aria-current="page">Galerie</a>
+      <a href="index.html#about">Künstler</a>
+      <a href="index.html#exhibitions">Ausstellung</a>
+      <a href="index.html#contact">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="section gallery" aria-labelledby="gallery-title">
+      <div class="section-inner center">
+        <div class="eyebrow">MICHAEL MARIA · DIVINE ART</div>
+        <h1 id="gallery-title" style="font-size:clamp(40px,7vw,80px)">GALERIE</h1>
+        <div class="line" aria-hidden="true"></div>
+        <p class="description">Glaube, Hoffnung und göttlicher Schutz. Entdecken Sie die Werke und öffnen Sie jedes Bild für eine größere Ansicht.</p>
+        <div class="artwork-grid">
+        <figure>
+          <a class="artwork-image artwork-image--portrait" href="images/in-god-we-trust-gallery.jpeg" target="_blank" rel="noopener" aria-label="IN GOD WE TRUST – Bild in voller Größe öffnen">
+            <img src="images/in-god-we-trust-gallery.jpeg" width="1086" height="1448" alt="IN GOD WE TRUST von Michael Maria: Schwarzes Glitzerpapier im goldenen Rahmen mit goldener Stiefelsignatur." loading="lazy" decoding="async">
+          </a>
+          <figcaption><h3>IN GOD WE TRUST</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+        </figure>
+        <figure>
+          <a class="artwork-image" href="images/jesus-christ-gallery.jpeg" target="_blank" rel="noopener" aria-label="JESUS CHRIST – Bild in voller Größe öffnen">
+            <img src="images/jesus-christ-gallery.jpeg" width="1448" height="1086" alt="JESUS CHRIST von Michael Maria: Violette und blaue Stempelschrift auf hellem Glitzerpapier im kupferfarbenen Rahmen." loading="lazy" decoding="async">
+          </a>
+          <figcaption><h3>JESUS CHRIST</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+        </figure>
+        <figure>
+          <a class="artwork-image" href="images/under-divine-protection-gallery.jpeg" target="_blank" rel="noopener" aria-label="UNDER DIVINE PROTECTION – Bild in voller Größe öffnen">
+            <img src="images/under-divine-protection-gallery.jpeg" width="1448" height="1086" alt="UNDER DIVINE PROTECTION von Michael Maria: Schwarze Stempelschrift auf neongelbem Papier im dunklen Metallrahmen." loading="lazy" decoding="async">
+          </a>
+          <figcaption><h3>UNDER DIVINE PROTECTION</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+        </figure>
+        <figure>
+          <a class="artwork-image" href="images/in-divine-timing-gallery.jpeg" target="_blank" rel="noopener" aria-label="IN DIVINE TIMING – Bild in voller Größe öffnen">
+            <img src="images/in-divine-timing-gallery.jpeg" width="1448" height="1086" alt="IN DIVINE TIMING von Michael Maria: Metallische Stempelschrift auf neonpinkfarbenem Papier im verzierten goldfarbenen Rahmen." loading="lazy" decoding="async">
+          </a>
+          <figcaption><h3>IN DIVINE TIMING</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+        </figure>
+        <figure>
+          <a class="artwork-image" href="images/angels-surrounding-me-gallery.jpeg" target="_blank" rel="noopener" aria-label="ANGELS ARE SURROUNDING ME – Bild in voller Größe öffnen">
+            <img src="images/angels-surrounding-me-gallery.jpeg" width="1448" height="1086" alt="ANGELS ARE SURROUNDING ME von Michael Maria: Mehrfarbige Stempelschrift auf hellem Glitzerpapier im schlanken goldenen Rahmen." loading="lazy" decoding="async">
+          </a>
+          <figcaption><h3>ANGELS ARE SURROUNDING ME</h3><p>MICHAEL MARIA · DIVINE ART</p></figcaption>
+        </figure>
+        </div>
+        <a class="button" href="index.html">Zur Startseite</a>
+        <p class="description">Interesse an einem Werk? <a href="mailto:vip@michael-maria-art.com">Kontakt aufnehmen</a></p>
+      </div>
+    </section>
+  </main>
+  <footer>© 2026 MICHAEL MARIA — DIVINE ART<br>
+    <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a>
+  </footer>
+</body>
+</html>
