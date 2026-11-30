@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11100f">
+<meta name="robots" content="noindex,follow">
+<title>Werkansicht | MICHAEL MARIA – DIVINE ART</title>
+<style>
+:root{color-scheme:dark;--bg:#11100f;--panel:#1b1917;--cream:#f3eee5;--muted:#c9c0b2;--gold:#c8a974;--border:#514738}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Georgia,'Times New Roman',serif}a{color:var(--gold)}a:focus-visible,button:focus-visible,.viewport:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px max(5%,calc((100% - 1200px)/2));border-bottom:1px solid var(--border);font:14px Arial,sans-serif}header a{text-decoration:none}.monogram{font-size:19px;letter-spacing:.26em}
+main{max-width:1120px;margin:auto;padding:44px 20px 64px;text-align:center}.eyebrow{font:12px/1.6 Arial,sans-serif;color:var(--gold);letter-spacing:.26em}h1{font-size:clamp(32px,6vw,62px);font-weight:400;letter-spacing:.05em;margin:14px 0}.technique,.dimensions,.hint{font:14px/1.7 Arial,sans-serif;color:var(--muted)}.technique{letter-spacing:.12em;margin:0 0 24px}
+.viewer{max-width:920px;margin:0 auto}.viewport{overflow:auto;max-width:100%;background:var(--panel);border:1px solid var(--border);overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;text-align:left}.viewport img{display:block;max-width:none;height:auto;margin:0 auto;user-select:none;-webkit-user-drag:none}.controls{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0 0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:14px Arial,sans-serif;cursor:pointer}button:disabled{opacity:.38;cursor:default}button:not(:disabled):hover{background:var(--gold);color:var(--bg)}button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#level{min-width:4em;font:14px Arial,sans-serif;color:var(--cream)}.hint{margin:10px 0 0}.dimensions{margin:24px 0}.back{display:inline-block;margin-top:10px;text-underline-offset:4px}footer{text-align:center;border-top:1px solid var(--border);padding:24px;color:var(--muted);font:12px/2 Arial,sans-serif}footer a{margin:0 10px}[hidden]{display:none!important}
+@media(max-width:600px){main{padding:30px 14px 46px}header{padding:20px 16px}.controls{gap:8px}button{padding:10px}}
+</style>
+</head>
+<body>
+<header><a class="monogram" href="index.html" aria-label="Michael Maria, Startseite">MM</a><a id="top-back" href="galerie.html">← Galerie</a></header>
+<main>
+<div class="eyebrow">MICHAEL MARIA · DIVINE ART</div>
+<h1 id="title">Werkansicht</h1>
+<p class="technique" id="technique"></p>
+<div id="work" hidden>
+<div class="viewer">
+<div class="viewport" id="viewport" tabindex="0" aria-label="Bildansicht – bei Vergrößerung scrollbar"><img id="photo" alt="" draggable="false"></div>
+<div class="controls" aria-label="Bildvergrößerung">
+<button type="button" id="out" aria-label="Verkleinern"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6"/></svg>−</button>
+<span id="level" aria-live="polite">100 %</span>
+<button type="button" id="in" aria-label="Mit der Lupe vergrößern"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5M7 10h6m-3-3v6"/></svg>Vergrößern</button>
+<button type="button" id="reset">Originalansicht</button>
+</div>
+<p class="hint">Mit der Lupe hineinzoomen. Bei Vergrößerung das Bild scrollen oder mit dem Finger verschieben.</p>
+</div>
+<p class="dimensions" id="dimensions"></p>
+</div>
+<p id="missing" hidden>Dieses Werk konnte nicht gefunden werden.</p>
+<noscript><p>Bitte aktivieren Sie JavaScript, um die Werkansicht zu öffnen.</p></noscript>
+<a class="back" id="back" href="galerie.html">Zurück zur Galerie</a>
+</main>
+<footer>© 2026 MICHAEL MARIA — DIVINE ART<br><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script>
+const works={"in-god-we-trust":{"path":"images/in-god-we-trust-gallery.jpeg","title":"IN GOD WE TRUST","technique":"STEMPELTECHNIK · STAMP ART","dimensions":["Maße inkl. Rahmen (B × H):","18,5 × 13,5 cm","ca. 7,3 × 5,3 Inch"],"alt":"IN GOD WE TRUST von Michael Maria: Schwarzes Glitzerpapier im goldenen Rahmen mit goldener Stiefelsignatur."},"jesus-christ":{"path":"images/jesus-christ-gallery.jpeg","title":"JESUS CHRIST","technique":"STEMPELTECHNIK · STAMP ART","dimensions":["Maße inkl. Rahmen (B × H):","18,5 × 13,5 cm","ca. 7,3 × 5,3 Inch"],"alt":"JESUS CHRIST von Michael Maria: Violette und blaue Stempelschrift auf hellem Glitzerpapier im kupferfarbenen Rahmen."},"under-divine-protection":{"path":"images/under-divine-protection-gallery.jpeg","title":"UNDER DIVINE PROTECTION","technique":"STEMPELTECHNIK · STAMP ART","dimensions":["Maße inkl. Rahmen (B × H):","18,5 × 13,5 cm","ca. 7,3 × 5,3 Inch"],"alt":"UNDER DIVINE PROTECTION von Michael Maria: Schwarze Stempelschrift auf neongelbem Papier im dunklen Metallrahmen."},"in-divine-timing":{"path":"images/in-divine-timing-gallery.jpeg","title":"IN DIVINE TIMING","technique":"STEMPELTECHNIK · STAMP ART","dimensions":["Maße inkl. Rahmen (B × H):","18,5 × 13,5 cm","ca. 7,3 × 5,3 Inch"],"alt":"IN DIVINE TIMING von Michael Maria: Metallische Stempelschrift auf neonpinkfarbenem Papier im verzierten goldfarbenen Rahmen."},"angels-surrounding-me":{"path":"images/angels-surrounding-me-gallery.jpeg","title":"ANGELS ARE SURROUNDING ME","technique":"STEMPELTECHNIK · STAMP ART","dimensions":["Maße inkl. Rahmen (B × H):","18,5 × 13,5 cm","ca. 7,3 × 5,3 Inch"],"alt":"ANGELS ARE SURROUNDING ME von Michael Maria: Mehrfarbige Stempelschrift auf hellem Glitzerpapier im schlanken goldenen Rahmen."},"in-god-we-trust-pink":{"path":"images/in-god-we-trust-pink.webp","title":"IN GOD WE TRUST","technique":"STEMPELTECHNIK · STAMP ART","dimensions":["Maße (B × H):","20 × 15 cm","ca. 7,87 × 5,91 Inch"],"alt":"IN GOD WE TRUST von Michael Maria: Dunkle Stempelschrift und Stiefelsignatur auf pinkfarbenem Glitzerpapier im goldfarbenen Rahmen."},"in-god-we-trust-copper":{"path":"images/in-god-we-trust-copper.webp","title":"IN GOD WE TRUST","technique":"STEMPELTECHNIK · STAMP ART","dimensions":["Maße (B × H):","15,5 × 10,5 cm","ca. 6,10 × 4,13 Inch"],"alt":"IN GOD WE TRUST von Michael Maria: Kupferfarbene Stempelschrift auf grauem Grund, kupferfarbener Rahmen und schwarze Stiefelsignatur."},"pray":{"path":"images/pray-gallery.jpeg","title":"PRAY","technique":"SPRÜHTECHNIK · SPRAY ART","dimensions":["Maße (B × H):","20 × 15 cm","ca. 7,87 × 5,91 Inch"],"alt":"PRAY von Michael Maria: gelbe Sprühschrift auf orange-rotem Grund mit Stiefelsignatur, weißem Passepartout und rotem Rahmen."},"god-bless":{"path":"images/god-bless-quadrat.webp","title":"GOD BLESS","technique":"SPRÜHTECHNIK · SPRAY ART","dimensions":["Maße (B × H):","21 × 15 cm","ca. 8,27 × 5,91 Inch"],"alt":"GOD BLESS von Michael Maria: Gelbe Sprühschrift auf pink-rotem Grund, pinkfarbener Rahmen und schwarze Stiefelsignatur."},"yes":{"path":"images/yes.webp","title":"YES","technique":"SPRÜHTECHNIK · SPRAY ART","dimensions":["Maße (B × H):","15,5 × 11,5 cm","ca. 6,10 × 4,53 Inch"],"alt":"YES von Michael Maria: Gelbe Sprühschrift auf pinkfarbenem, gewelltem Grund mit schwarzer Stiefelsignatur im silberfarbenen Rahmen."}};
+const id=new URLSearchParams(location.search).get('id');
+const entry=Object.prototype.hasOwnProperty.call(works,id)?works[id]:null;
+const el=id=>document.getElementById(id);
+if(!entry){el('missing').hidden=false;}else{
+const photo=el('photo'),view=el('viewport'),plus=el('in'),minus=el('out'),reset=el('reset');
+const steps=[1,1.5,2,3];let step=0,base=0;
+document.title=entry.title+' | MICHAEL MARIA – DIVINE ART';
+el('title').textContent=entry.title;el('technique').textContent=entry.technique;
+for(const line of entry.dimensions){if(el('dimensions').childNodes.length)el('dimensions').append(document.createElement('br'));el('dimensions').append(document.createTextNode(line));}
+for(const link of [el('back'),el('top-back')])link.href='galerie.html#'+encodeURIComponent(id);
+photo.alt=entry.alt;el('work').hidden=false;
+function size(keepCenter){
+ if(!photo.naturalWidth||!photo.naturalHeight)return;
+ const ratio=photo.naturalHeight/photo.naturalWidth;
+ const x=view.scrollWidth>view.clientWidth?(view.scrollLeft+view.clientWidth/2)/view.scrollWidth:.5;
+ const y=view.scrollHeight>view.clientHeight?(view.scrollTop+view.clientHeight/2)/view.scrollHeight:.5;
+ base=Math.min(view.clientWidth,Math.floor(Math.min(window.innerHeight*.69,740)/ratio),photo.naturalWidth);
+ view.style.height=(Math.round(base*ratio)+2)+'px';
+ photo.style.width=Math.round(base*steps[step])+'px';
+ if(keepCenter){view.scrollLeft=x*view.scrollWidth-view.clientWidth/2;view.scrollTop=y*view.scrollHeight-view.clientHeight/2;}
+ else{view.scrollLeft=0;view.scrollTop=0;}
+ el('level').textContent=Math.round(steps[step]*100)+' %';plus.disabled=step===steps.length-1;minus.disabled=reset.disabled=step===0;
+}
+function change(n){step=Math.max(0,Math.min(steps.length-1,n));size(step>0);}
+plus.addEventListener('click',()=>change(step+1));minus.addEventListener('click',()=>change(step-1));reset.addEventListener('click',()=>change(0));
+photo.addEventListener('load',()=>size(false));photo.addEventListener('error',()=>{el('work').hidden=true;el('missing').textContent='Das Bild konnte nicht geladen werden.';el('missing').hidden=false;});window.addEventListener('resize',()=>size(true));
+photo.src=entry.path;
+if(photo.complete&&photo.naturalWidth)size(false);
+}
+</script>
+</body>
+</html>
