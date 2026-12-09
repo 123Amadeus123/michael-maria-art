@@ -55,7 +55,13 @@
     .viewer-stage{overflow:auto;min-height:0;padding:0 12px 12px}
     .viewer-image{width:auto;height:auto;max-width:100%;max-height:calc(92dvh - 155px);margin:auto;object-fit:contain}
     .viewer-image.is-group{width:min(709px,100%,calc((92dvh - 155px) * 1.33));aspect-ratio:709/532;object-fit:cover}
-    .actual-size .viewer-image{width:var(--image-width);max-width:none;max-height:none;margin:0}
+    .actual-size .viewer-image{width:var(--image-width);max-width:none;max-height:none;margin:0 auto}
+    dialog.direct-view{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:0}
+    .direct-view .viewer{height:100%;max-height:none}
+    .direct-view .viewer-stage{flex:1}
+    .direct-view .viewer-image{max-height:calc(100dvh - 120px)}
+    .direct-view .viewer-image.is-group{width:min(709px,100%,calc((100dvh - 120px) * 1.33))}
+    .direct-view .actual-size .viewer-image{width:var(--image-width);max-height:none}
     .credit{margin:38px auto 0;text-align:center}
     footer{text-align:center;border-top:1px solid var(--border);padding:26px 24px;color:var(--muted);font:13px/2 Arial,sans-serif}
     footer a{margin:0 10px}
@@ -180,6 +186,29 @@
     let activePhoto = 0;
     let opener;
 
+    function positionPhoto() {
+      if (!photoStage.classList.contains('actual-size')) {
+        photoStage.scrollTo(0, 0);
+        return;
+      }
+      photoStage.scrollTo(
+        (photoStage.scrollWidth - photoStage.clientWidth) / 2,
+        (photoStage.scrollHeight - photoStage.clientHeight) / 2
+      );
+    }
+
+    function setActualSize(actual) {
+      photoStage.classList.toggle('actual-size', actual);
+      sizeButton.setAttribute('aria-pressed', String(actual));
+      sizeButton.textContent = actual ? 'Ansicht einpassen' : 'Originalgröße';
+      positionPhoto();
+    }
+
+    function sizeLoadedPhoto() {
+      photoImage.style.setProperty('--image-width', photoImage.naturalWidth + 'px');
+      positionPhoto();
+    }
+
     function showPhoto(index) {
       activePhoto = (index + photoLinks.length) % photoLinks.length;
       const link = photoLinks[activePhoto];
@@ -189,12 +218,10 @@
       photoImage.alt = link.querySelector('img').alt;
       photoCaption.textContent = (activePhoto + 1) + ' / ' + photoLinks.length + ' · ' + photoImage.alt;
       photoImage.src = link.href;
-      photoStage.scrollTo(0, 0);
+      if (photoImage.complete && photoImage.naturalWidth) sizeLoadedPhoto();
     }
 
-    photoImage.addEventListener('load', () => {
-      photoImage.style.setProperty('--image-width', photoImage.naturalWidth + 'px');
-    });
+    photoImage.addEventListener('load', sizeLoadedPhoto);
 
     photoLinks.forEach((link, index) => {
       link.addEventListener('click', event => {
@@ -210,10 +237,7 @@
     document.getElementById('photo-next').addEventListener('click', () => showPhoto(activePhoto + 1));
     document.getElementById('photo-close').addEventListener('click', () => photoDialog.close());
     sizeButton.addEventListener('click', () => {
-      const actual = photoStage.classList.toggle('actual-size');
-      sizeButton.setAttribute('aria-pressed', String(actual));
-      sizeButton.textContent = actual ? 'Ansicht einpassen' : 'Originalgröße';
-      photoStage.scrollTo(0, 0);
+      setActualSize(!photoStage.classList.contains('actual-size'));
     });
     photoDialog.addEventListener('keydown', event => {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
@@ -222,11 +246,22 @@
       showPhoto(activePhoto + (event.key === 'ArrowRight' ? 1 : -1));
     });
     photoDialog.addEventListener('close', () => {
-      photoStage.classList.remove('actual-size');
-      sizeButton.setAttribute('aria-pressed', 'false');
-      sizeButton.textContent = 'Originalgröße';
+      photoDialog.classList.remove('direct-view');
+      setActualSize(false);
+      if (location.hash === '#fotos') {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
       opener.focus();
     });
+
+    if (location.hash === '#fotos' && matchMedia('(min-width: 900px)').matches
+      && typeof photoDialog.showModal === 'function') {
+      opener = photoLinks[0];
+      photoDialog.classList.add('direct-view');
+      photoDialog.showModal();
+      setActualSize(true);
+      showPhoto(0);
+    }
   </script>
 </body>
 </html>
