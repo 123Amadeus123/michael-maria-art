@@ -22,7 +22,7 @@
     nav{max-width:1200px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font:14px Arial,sans-serif}
     .brand{letter-spacing:.24em;text-decoration:none}
     main{max-width:1120px;margin:auto;padding:clamp(36px,7vw,88px) 24px}
-    .intro{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,6vw,80px);align-items:center;margin-bottom:clamp(36px,7vw,84px)}
+    .intro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,6vw,80px);align-items:center;margin-bottom:clamp(36px,7vw,84px)}
     h1{font-size:clamp(38px,6vw,76px);font-weight:400;line-height:1.04;margin:0 0 22px}
     .venue{color:var(--gold);font-size:clamp(20px,3vw,30px);margin:0 0 12px}
     .dates,.summary{color:var(--muted);font-size:18px;line-height:1.65}
@@ -35,6 +35,27 @@
     .detail{max-width:320px;justify-self:center;width:100%}
     .group img{aspect-ratio:709/532;object-fit:cover}
     .closing{grid-column:1/-1;width:min(100%,820px);justify-self:center}
+    .photo-link,.photo-link picture{display:block}
+    .photo-link{cursor:zoom-in}
+    .photo-hint{margin:0 0 24px;color:var(--muted);font:14px/1.5 Arial,sans-serif}
+    @media(min-width:900px){
+      .intro{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+      .photos .wide,.closing{grid-column:1/-1;width:100%}
+      .detail{max-width:460px}
+    }
+    dialog{border:1px solid var(--border);background:var(--bg);color:var(--cream);padding:0;width:min(96vw,1600px);max-width:96vw;max-height:94dvh}
+    dialog::backdrop{background:rgb(0 0 0 / .86)}
+    .viewer{display:flex;flex-direction:column;max-height:92dvh}
+    .viewer-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px}
+    .viewer-toolbar button{min-height:44px;background:transparent;color:var(--cream);border:1px solid var(--border);padding:8px 12px;font:14px/1.2 Arial,sans-serif;cursor:pointer}
+    .viewer-toolbar button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+    .viewer-toolbar button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+    .viewer-close{margin-left:auto}
+    .viewer-caption{margin:0;padding:0 12px 12px;color:var(--muted);font:14px/1.5 Arial,sans-serif}
+    .viewer-stage{overflow:auto;min-height:0;padding:0 12px 12px}
+    .viewer-image{width:auto;height:auto;max-width:100%;max-height:calc(92dvh - 155px);margin:auto;object-fit:contain}
+    .viewer-image.is-group{width:min(709px,100%,calc((92dvh - 155px) * 1.33));aspect-ratio:709/532;object-fit:cover}
+    .actual-size .viewer-image{width:var(--image-width);max-width:none;max-height:none;margin:0}
     .credit{margin:38px auto 0;text-align:center}
     footer{text-align:center;border-top:1px solid var(--border);padding:26px 24px;color:var(--muted);font:13px/2 Arial,sans-serif}
     footer a{margin:0 10px}
@@ -56,7 +77,12 @@
     <article>
       <div class="intro">
         <figure>
-          <img src="images/schwerte/kuenstlerportraet.webp" width="960" height="1440" alt="Michael Maria unter dem pinken Werk Angels Are Surrounding Me im Goldrahmen" fetchpriority="high">
+          <a class="photo-link" href="images/schwerte/kuenstlerportraet-gross.webp" aria-label="Foto vergrößern: Michael Maria unter dem pinken Werk Angels Are Surrounding Me im Goldrahmen">
+            <picture>
+              <source media="(min-width: 900px)" srcset="images/schwerte/kuenstlerportraet-gross.webp">
+              <img src="images/schwerte/kuenstlerportraet.webp" srcset="images/schwerte/kuenstlerportraet.webp 960w, images/schwerte/kuenstlerportraet-gross.webp 1365w" sizes="(max-width: 660px) calc(100vw - 48px), (min-width: 900px) 530px, 42vw" width="960" height="1440" alt="Michael Maria unter dem pinken Werk Angels Are Surrounding Me im Goldrahmen" fetchpriority="high">
+            </picture>
+          </a>
         </figure>
         <div>
           <h1>Kunst mit Botschaft</h1>
@@ -66,42 +92,141 @@
         </div>
       </div>
 
+      <p class="photo-hint">Foto anklicken, um es zu vergrößern.</p>
       <div class="photos">
-        <figure>
-          <img src="images/schwerte/galerieflur.webp" width="1152" height="768" alt="Langer Rathausflur mit gerahmten Werken an beiden Wänden" loading="lazy" decoding="async">
+        <figure class="wide">
+          <a class="photo-link" href="images/schwerte/galerieflur-gross.webp" aria-label="Foto vergrößern: Langer Rathausflur mit gerahmten Werken an beiden Wänden">
+            <picture>
+              <source media="(min-width: 900px)" srcset="images/schwerte/galerieflur-gross.webp">
+              <img src="images/schwerte/galerieflur.webp" srcset="images/schwerte/galerieflur.webp 1152w, images/schwerte/galerieflur-gross.webp 2048w" sizes="(max-width: 660px) calc(100vw - 48px), (min-width: 1120px) 1072px, calc(100vw - 48px)" width="1152" height="768" alt="Langer Rathausflur mit gerahmten Werken an beiden Wänden" loading="lazy" decoding="async">
+            </picture>
+          </a>
           <figcaption>Blick in die Rathausgalerie mit „Faith over Fear“ und „Pray“</figcaption>
         </figure>
         <figure>
-          <img src="images/schwerte/goldrahmen.webp" width="1152" height="768" alt="Grüne, pinke und violette Schriftkunst in drei verzierten Goldrahmen" loading="lazy" decoding="async">
+          <a class="photo-link" href="images/schwerte/goldrahmen-gross.webp" aria-label="Foto vergrößern: Grüne, pinke und violette Schriftkunst in drei verzierten Goldrahmen">
+            <img src="images/schwerte/goldrahmen.webp" srcset="images/schwerte/goldrahmen.webp 1152w, images/schwerte/goldrahmen-gross.webp 1536w" sizes="(max-width: 660px) calc(100vw - 48px), (min-width: 1120px) 518px, 47vw" width="1152" height="768" alt="Grüne, pinke und violette Schriftkunst in drei verzierten Goldrahmen" loading="lazy" decoding="async">
+          </a>
           <figcaption>Drei Werke in Goldrahmen</figcaption>
         </figure>
         <figure class="detail">
-          <img src="images/schwerte/nothing-will-go-wrong.webp" width="1024" height="1536" alt="Violettes Glitzerpapier mit Stempelschrift und Stiefelsignatur im Goldrahmen" loading="lazy" decoding="async">
+          <a class="photo-link" href="images/schwerte/nothing-will-go-wrong-gross.webp" aria-label="Foto vergrößern: Violettes Glitzerpapier mit Stempelschrift und Stiefelsignatur im Goldrahmen">
+            <picture>
+              <source media="(min-width: 900px)" srcset="images/schwerte/nothing-will-go-wrong-gross.webp">
+              <img src="images/schwerte/nothing-will-go-wrong.webp" srcset="images/schwerte/nothing-will-go-wrong.webp 1024w, images/schwerte/nothing-will-go-wrong-gross.webp 1365w" sizes="(max-width: 660px) calc(100vw - 48px), 460px" width="1024" height="1536" alt="Violettes Glitzerpapier mit Stempelschrift und Stiefelsignatur im Goldrahmen" loading="lazy" decoding="async">
+            </picture>
+          </a>
           <figcaption>„Nothing Will Go Wrong With Me“</figcaption>
         </figure>
-        <figure>
-          <img src="images/schwerte/from-shadow-to-light.webp" width="1152" height="768" alt="Weiße Schrift mit dem Namen Michael Maria zwischen gesprühten Farbflächen" loading="lazy" decoding="async">
+        <figure class="wide">
+          <a class="photo-link" href="images/schwerte/from-shadow-to-light-gross.webp" aria-label="Foto vergrößern: Weiße Schrift mit dem Namen Michael Maria zwischen gesprühten Farbflächen">
+            <picture>
+              <source media="(min-width: 900px)" srcset="images/schwerte/from-shadow-to-light-gross.webp">
+              <img src="images/schwerte/from-shadow-to-light.webp" srcset="images/schwerte/from-shadow-to-light.webp 1152w, images/schwerte/from-shadow-to-light-gross.webp 2048w" sizes="(max-width: 660px) calc(100vw - 48px), (min-width: 1120px) 1072px, calc(100vw - 48px)" width="1152" height="768" alt="Weiße Schrift mit dem Namen Michael Maria zwischen gesprühten Farbflächen" loading="lazy" decoding="async">
+            </picture>
+          </a>
           <figcaption>„From Shadow to Light“</figcaption>
         </figure>
         <figure>
-          <img src="images/schwerte/galerieportraet.webp" width="1152" height="974" alt="Michael Maria mit Sonnenbrille und Stiefeln im Galeriegang, in Schwarz-Weiß" loading="lazy" decoding="async">
+          <a class="photo-link" href="images/schwerte/galerieportraet-gross.webp" aria-label="Foto vergrößern: Michael Maria mit Sonnenbrille und Stiefeln im Galeriegang, in Schwarz-Weiß">
+            <img src="images/schwerte/galerieportraet.webp" srcset="images/schwerte/galerieportraet.webp 1152w, images/schwerte/galerieportraet-gross.webp 3764w" sizes="(max-width: 660px) calc(100vw - 48px), (min-width: 1120px) 518px, 47vw" width="1152" height="974" alt="Michael Maria mit Sonnenbrille und Stiefeln im Galeriegang, in Schwarz-Weiß" loading="lazy" decoding="async">
+          </a>
           <figcaption>Michael Maria im Galeriegang</figcaption>
         </figure>
         <figure class="group">
-          <img src="images/schwerte/gaeste.webp" width="709" height="532" alt="Michael Maria im dunklen Anzug mit Gästen in der Rathausgalerie" loading="lazy" decoding="async">
+          <a class="photo-link" href="images/schwerte/gaeste.webp" aria-label="Foto vergrößern: Michael Maria im dunklen Anzug mit Gästen in der Rathausgalerie">
+            <img src="images/schwerte/gaeste.webp" width="709" height="532" alt="Michael Maria im dunklen Anzug mit Gästen in der Rathausgalerie" loading="lazy" decoding="async">
+          </a>
           <figcaption>Mit Gästen in der Rathausgalerie</figcaption>
         </figure>
         <figure class="closing">
-          <img src="images/schwerte/michael-und-taro.webp" width="1440" height="960" alt="Michael Maria und sein Hund Taro vor dem beleuchteten Rathaus bei Nacht" loading="lazy" decoding="async">
+          <a class="photo-link" href="images/schwerte/michael-und-taro-gross.webp" aria-label="Foto vergrößern: Michael Maria und sein Hund Taro vor dem beleuchteten Rathaus bei Nacht">
+            <picture>
+              <source media="(min-width: 900px)" srcset="images/schwerte/michael-und-taro-gross.webp">
+              <img src="images/schwerte/michael-und-taro.webp" srcset="images/schwerte/michael-und-taro.webp 1440w, images/schwerte/michael-und-taro-gross.webp 2048w" sizes="(max-width: 660px) calc(100vw - 48px), (min-width: 1120px) 1072px, calc(100vw - 48px)" width="1440" height="960" alt="Michael Maria und sein Hund Taro vor dem beleuchteten Rathaus bei Nacht" loading="lazy" decoding="async">
+            </picture>
+          </a>
           <figcaption>Michael Maria und Taro vor dem Rathaus</figcaption>
         </figure>
       </div>
       <p class="credit">Ausstellungsfotos von Chantal</p>
     </article>
   </main>
+  <dialog id="photo-dialog" aria-label="Vergrößerte Ausstellungsfotos">
+    <div class="viewer">
+      <div class="viewer-toolbar">
+        <button type="button" id="photo-previous">Zurück</button>
+        <button type="button" id="photo-next">Weiter</button>
+        <button type="button" id="photo-size" aria-pressed="false">Originalgröße</button>
+        <button type="button" id="photo-close" class="viewer-close" autofocus>Schließen</button>
+      </div>
+      <p class="viewer-caption" id="photo-caption" aria-live="polite"></p>
+      <div class="viewer-stage" id="photo-stage" tabindex="0">
+        <img class="viewer-image" id="photo-image" alt="">
+      </div>
+    </div>
+  </dialog>
   <footer>
     <a href="impressum.html">Impressum</a>
     <a href="datenschutz.html">Datenschutz</a>
   </footer>
+  <script>
+    const photoLinks = Array.from(document.querySelectorAll('.photo-link'));
+    const photoDialog = document.getElementById('photo-dialog');
+    const photoImage = document.getElementById('photo-image');
+    const photoCaption = document.getElementById('photo-caption');
+    const photoStage = document.getElementById('photo-stage');
+    const sizeButton = document.getElementById('photo-size');
+    let activePhoto = 0;
+    let opener;
+
+    function showPhoto(index) {
+      activePhoto = (index + photoLinks.length) % photoLinks.length;
+      const link = photoLinks[activePhoto];
+      const isGroup = Boolean(link.closest('.group'));
+      photoImage.classList.toggle('is-group', isGroup);
+      photoImage.style.setProperty('--image-width', 'auto');
+      photoImage.alt = link.querySelector('img').alt;
+      photoCaption.textContent = (activePhoto + 1) + ' / ' + photoLinks.length + ' · ' + photoImage.alt;
+      photoImage.src = link.href;
+      photoStage.scrollTo(0, 0);
+    }
+
+    photoImage.addEventListener('load', () => {
+      photoImage.style.setProperty('--image-width', photoImage.naturalWidth + 'px');
+    });
+
+    photoLinks.forEach((link, index) => {
+      link.addEventListener('click', event => {
+        if (typeof photoDialog.showModal !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        opener = link;
+        showPhoto(index);
+        photoDialog.showModal();
+      });
+    });
+
+    document.getElementById('photo-previous').addEventListener('click', () => showPhoto(activePhoto - 1));
+    document.getElementById('photo-next').addEventListener('click', () => showPhoto(activePhoto + 1));
+    document.getElementById('photo-close').addEventListener('click', () => photoDialog.close());
+    sizeButton.addEventListener('click', () => {
+      const actual = photoStage.classList.toggle('actual-size');
+      sizeButton.setAttribute('aria-pressed', String(actual));
+      sizeButton.textContent = actual ? 'Ansicht einpassen' : 'Originalgröße';
+      photoStage.scrollTo(0, 0);
+    });
+    photoDialog.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (photoStage.classList.contains('actual-size') && event.target === photoStage) return;
+      event.preventDefault();
+      showPhoto(activePhoto + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    photoDialog.addEventListener('close', () => {
+      photoStage.classList.remove('actual-size');
+      sizeButton.setAttribute('aria-pressed', 'false');
+      sizeButton.textContent = 'Originalgröße';
+      opener.focus();
+    });
+  </script>
 </body>
 </html>
