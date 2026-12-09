@@ -54,7 +54,10 @@
     .two-col{max-width:1040px;margin:34px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:start}
     .two-col p{color:var(--muted);font-size:18px;line-height:1.9;margin:0}
     .quote{border-left:1px solid var(--gold);padding:12px 0 12px 28px;color:var(--cream);font-size:clamp(22px,3vw,33px);line-height:1.4}
-    .exhibition{background:var(--panel2);text-align:center}
+    .exhibition{background:var(--panel2)}
+    .exhibition .section-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,70px)}
+    .exhibition img{display:block;width:100%;height:auto}
+    @media(max-width:700px){.exhibition .section-inner{grid-template-columns:1fr}}
     .exhibition .facts{font:13px/2 Arial,sans-serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:28px}
     .contact{text-align:center}
     .email{color:var(--gold);font-size:clamp(17px,3vw,28px);overflow-wrap:anywhere;text-decoration:none;border-bottom:1px solid var(--gold)}
@@ -144,11 +147,13 @@
 
     <section class="section exhibition" id="exhibitions" aria-labelledby="exhibition-title">
       <div class="section-inner">
-        <div class="eyebrow">Exhibitions</div>
-        <h2 id="exhibition-title">RATHAUSGALERIE SCHWERTE</h2>
-        <div class="line" aria-hidden="true"></div>
-        <p class="description">Einzelausstellung von MICHAEL MARIA – DIVINE ART in der Rathausgalerie der Stadt Schwerte.</p>
-        <p class="facts">26. Oktober – 26. November 2026 · Schwerte, Deutschland</p>
+        <img src="images/schwerte/yes-and-amen.webp" width="1152" height="768" alt="Drei farbige Fassungen von Yes &amp; Amen an der Wand der Rathausgalerie" loading="lazy" decoding="async">
+        <div>
+          <div class="eyebrow">Ausstellungsrückblick</div>
+          <h2 id="exhibition-title">Rathausgalerie Schwerte</h2>
+          <p class="facts">26. Oktober bis 26. November 2026</p>
+          <a class="button" href="ausstellung-schwerte.html">Ausstellung ansehen</a>
+        </div>
       </div>
     </section>
 
