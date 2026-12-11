@@ -37,6 +37,10 @@
     .closing{grid-column:1/-1;width:min(100%,820px);justify-self:center}
     .photo-link,.photo-link picture{display:block}
     .photo-link{cursor:zoom-in}
+    .press{margin-top:clamp(36px,7vw,72px);padding-top:24px;border-top:1px solid var(--border)}
+    .press p,.press li span{color:var(--muted)}
+    .press ul{padding-left:1.25em;line-height:1.65}
+    .press li+li{margin-top:14px}
     .photo-hint{margin:0 0 24px;color:var(--muted);font:14px/1.5 Arial,sans-serif}
     @media(min-width:900px){
       .intro{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
@@ -73,7 +77,7 @@
     }
   </style>
   <link rel="stylesheet" href="languages.css">
-  <script src="languages.js?v=2"></script>
+  <script src="languages.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -168,6 +172,15 @@
           </a>
           <figcaption>Das Plakat zur Ausstellung „Kunst mit Botschaft“. Zum Vergrößern anklicken.</figcaption>
         </figure>
+      </section>
+      <section class="press" id="presse" aria-labelledby="press-title">
+        <h2 id="press-title">Presse</h2>
+        <p><time datetime="2026-10-23">23. Oktober 2026</time></p>
+        <ul>
+          <li><a href="https://ruhrblick.info/kunst-mit-botschaft-in-der-rathaus-galerie/" hreflang="de">Ruhrblick Schwerte</a><br><span lang="de">„Kunst mit Botschaft“ in der Rathaus-Galerie</span></li>
+          <li><a href="https://revierticker.de/schwerte-michael-maria-zeigt-kunst-botschaft-rathaus/" hreflang="de">Revierticker</a><br><span lang="de">Schwerte: Michael Maria zeigt „Kunst mit Botschaft“ im Rathaus</span></li>
+          <li><a href="https://www.schwerte.de/politik-verwaltung-mitmachstadt/verwaltung/nachrichten-presseinfos/detailansicht/ausstellung-im-rathaus-michael-maria-zeigt-kunst-mit-botschaft" hreflang="de">Stadt Schwerte</a> · <span>Pressemitteilung</span><br><span lang="de">Ausstellung im Rathaus: Michael Maria zeigt „Kunst mit Botschaft“</span></li>
+        </ul>
       </section>
     </article>
   </main>
