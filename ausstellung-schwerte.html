@@ -72,6 +72,8 @@
       .intro figure{max-width:420px}
     }
   </style>
+  <link rel="stylesheet" href="languages.css">
+  <script src="languages.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -211,7 +213,7 @@
     function setActualSize(actual) {
       photoStage.classList.toggle('actual-size', actual);
       sizeButton.setAttribute('aria-pressed', String(actual));
-      sizeButton.textContent = actual ? 'Ansicht einpassen' : 'Originalgröße';
+      sizeButton.textContent = window.translateSite(actual ? 'Ansicht einpassen' : 'Originalgröße');
       positionPhoto();
     }
 

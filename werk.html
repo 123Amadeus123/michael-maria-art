@@ -15,6 +15,8 @@ main{max-width:1120px;margin:auto;padding:44px 20px 64px;text-align:center}.eyeb
 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 15px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:14px Arial,sans-serif;cursor:pointer}button:disabled{opacity:.38;cursor:default}button:not(:disabled):hover{background:var(--gold);color:var(--bg)}button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}#level{min-width:4em;font:14px Arial,sans-serif;color:var(--cream)}.hint{margin:10px 0 0}.dimensions{margin:24px 0}.back{display:inline-block;margin-top:10px;text-underline-offset:4px}footer{text-align:center;border-top:1px solid var(--border);padding:24px;color:var(--muted);font:12px/2 Arial,sans-serif}footer a{margin:0 10px}[hidden]{display:none!important}
 @media(max-width:600px){main{padding:30px 14px 46px}header{padding:20px 16px}.controls{gap:8px}button{padding:10px}}
 </style>
+  <link rel="stylesheet" href="languages.css">
+  <script src="languages.js"></script>
 </head>
 <body>
 <header><a class="monogram" href="index.html" aria-label="Michael Maria, Startseite">MM</a><a id="top-back" href="galerie.html">← Galerie</a></header>
@@ -71,7 +73,7 @@ function size(keepCenter){
 }
 function change(n){step=Math.max(0,Math.min(steps.length-1,n));size(step>0);}
 plus.addEventListener('click',()=>change(step+1));minus.addEventListener('click',()=>change(step-1));reset.addEventListener('click',()=>change(0));
-photo.addEventListener('load',()=>size(false));photo.addEventListener('error',()=>{el('work').hidden=true;el('missing').textContent='Das Bild konnte nicht geladen werden.';el('missing').hidden=false;});window.addEventListener('resize',()=>size(true));
+photo.addEventListener('load',()=>size(false));photo.addEventListener('error',()=>{el('work').hidden=true;el('missing').textContent=window.translateSite('Das Bild konnte nicht geladen werden.');el('missing').hidden=false;});window.addEventListener('resize',()=>size(true));
 photo.src=entry.path;
 if(photo.complete&&photo.naturalWidth)size(false);
 }

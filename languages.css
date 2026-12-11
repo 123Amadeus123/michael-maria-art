@@ -1,0 +1,30 @@
+.site-languages {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem .65rem;
+  padding: .35rem 1rem;
+  background: #101010;
+  border-bottom: 1px solid #ba9a5555;
+  font: .875rem/1.5 Arial, sans-serif;
+}
+.site-languages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .45rem;
+  color: #e7dbc2;
+  letter-spacing: normal;
+  text-transform: none;
+  text-decoration: none;
+}
+.site-languages a:hover,
+.site-languages a[aria-current="true"] {
+  color: #f6d487;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.site-languages a:focus-visible {
+  outline: 2px solid #f6d487;
+  outline-offset: 2px;
+}
