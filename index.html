@@ -56,6 +56,10 @@
     .quote{border-left:1px solid var(--gold);padding:12px 0 12px 28px;color:var(--cream);font-size:clamp(22px,3vw,33px);line-height:1.4}
     .exhibition{background:var(--panel2)}
     .exhibition .section-inner{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,5vw,70px)}
+    .exhibition-poster{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:center;gap:32px;padding-top:40px;border-top:1px solid var(--border)}
+    .exhibition-poster a{display:block;cursor:zoom-in}
+    .exhibition-poster p{color:var(--muted);font:16px/1.7 Arial,sans-serif}
+    @media(max-width:700px){.exhibition-poster{grid-template-columns:1fr}.exhibition-poster a{max-width:420px;margin:auto}}
     .exhibition img{display:block;width:100%;height:auto}
     @media(max-width:700px){.exhibition .section-inner{grid-template-columns:1fr}}
     .exhibition .facts{font:13px/2 Arial,sans-serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-top:28px}
@@ -153,6 +157,16 @@
           <h2 id="exhibition-title">Rathausgalerie Schwerte</h2>
           <p class="facts">26. Oktober bis 26. November 2026</p>
           <a class="button" href="ausstellung-schwerte.html#fotos">Ausstellung ansehen</a>
+        </div>
+        <div class="exhibition-poster">
+          <a href="ausstellung-schwerte.html#plakat" aria-label="Ausstellungsplakat Kunst mit Botschaft vergrößern">
+            <img src="images/schwerte/ausstellungsplakat-2026.jpeg" width="1254" height="1254" alt="Ausstellungsplakat MICHAEL MARIA – Kunst mit Botschaft, Rathaus Schwerte, 26. Oktober bis 26. November 2026" loading="lazy" decoding="async">
+          </a>
+          <div>
+            <h3>Das Ausstellungsplakat</h3>
+            <p>„Kunst mit Botschaft“ · Glaube, Hoffnung, Schutz.</p>
+            <p>Plakat anklicken und groß ansehen.</p>
+          </div>
         </div>
       </div>
     </section>

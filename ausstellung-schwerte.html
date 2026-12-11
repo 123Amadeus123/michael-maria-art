@@ -62,6 +62,8 @@
     .direct-view .viewer-image{max-height:calc(100dvh - 120px)}
     .direct-view .viewer-image.is-group{width:min(709px,100%,calc((100dvh - 120px) * 1.33))}
     .direct-view .actual-size .viewer-image{width:var(--image-width);max-height:none}
+    .poster{margin:64px auto 0;padding-top:32px;border-top:1px solid var(--border);max-width:640px;scroll-margin-top:24px}
+    .poster h2{font-size:28px;font-weight:400;color:var(--gold)}
     .credit{margin:38px auto 0;text-align:center}
     footer{text-align:center;border-top:1px solid var(--border);padding:26px 24px;color:var(--muted);font:13px/2 Arial,sans-serif}
     footer a{margin:0 10px}
@@ -156,9 +158,18 @@
         </figure>
       </div>
       <p class="credit">Ausstellungsfotos von Chantal</p>
+      <section class="poster" id="plakat" aria-labelledby="poster-title">
+        <h2 id="poster-title">Das Ausstellungsplakat</h2>
+        <figure>
+          <a class="photo-link" href="images/schwerte/ausstellungsplakat-2026.jpeg" aria-label="Ausstellungsplakat vergrößern">
+            <img src="images/schwerte/ausstellungsplakat-2026.jpeg" width="1254" height="1254" alt="Ausstellungsplakat MICHAEL MARIA – Kunst mit Botschaft, Rathaus Schwerte, 26. Oktober bis 26. November 2026" loading="lazy" decoding="async">
+          </a>
+          <figcaption>Das Plakat zur Ausstellung „Kunst mit Botschaft“. Zum Vergrößern anklicken.</figcaption>
+        </figure>
+      </section>
     </article>
   </main>
-  <dialog id="photo-dialog" aria-label="Vergrößerte Ausstellungsfotos">
+  <dialog id="photo-dialog" aria-label="Ausstellungsfotos und Plakat vergrößert">
     <div class="viewer">
       <div class="viewer-toolbar">
         <button type="button" id="photo-previous">Zurück</button>
@@ -248,11 +259,17 @@
     photoDialog.addEventListener('close', () => {
       photoDialog.classList.remove('direct-view');
       setActualSize(false);
-      if (location.hash === '#fotos') {
+      if (location.hash === '#fotos' || location.hash === '#plakat') {
         history.replaceState(null, '', location.pathname + location.search);
       }
       opener.focus();
     });
+
+    if (location.hash === '#plakat' && typeof photoDialog.showModal === 'function') {
+      opener = document.querySelector('#plakat .photo-link');
+      showPhoto(photoLinks.indexOf(opener));
+      photoDialog.showModal();
+    }
 
     if (location.hash === '#fotos' && matchMedia('(min-width: 900px)').matches
       && typeof photoDialog.showModal === 'function') {
