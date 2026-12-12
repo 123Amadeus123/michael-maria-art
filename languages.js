@@ -5,6 +5,8 @@
   const language = Object.hasOwn(names, requested) ? requested : "de";
   const column = ["en", "es", "fr"].indexOf(language);
   const translations = new Map([
+    ["Laudatio", "Opening Tribute", "Discurso de homenaje", "Discours d’hommage"],
+    ["Laudatio zur Ausstellung lesen", "Read the Opening Tribute", "Leer el discurso de homenaje", "Lire le discours d’hommage"],
     ["Zum Inhalt springen", "Skip to content", "Saltar al contenido", "Aller au contenu"],
     ["Hauptnavigation", "Main navigation", "Menú principal", "Navigation principale"],
     ["Michael Maria, Startseite", "Michael Maria, home", "Michael Maria, inicio", "Michael Maria, accueil"],
